@@ -1,0 +1,14 @@
+Settings.json
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+build/
+dist/
+*.spec
+*.exe
+version.txt
+
+.venv/
+venv/
