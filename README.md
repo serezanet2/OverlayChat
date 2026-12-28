@@ -1,78 +1,77 @@
+[English](README.md) | [Русский](README.ru.md)
+
 # OverlayChat
 
-Оверлей-чат для десктопного клиента **Roblox** на Windows, написанный на **Python (PyQt6 + WinAPI)**.  
-Работает поверх окна игры, автоматически скрывается при бездействии, передаёт сообщения через **Supabase Realtime (Broadcast)** и шифрует трафик.
+A lightweight overlay chat for the **Roblox** desktop client on Windows, built with **Python (PyQt6 + WinAPI)**.  
+Stays on top of the game window, automatically fades out when idle, delivers messages via **Supabase Realtime (Broadcast)**, and encrypts traffic.
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)
+![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB.svg)
 
 ---
 
-## Возможности
+## Features
 
-- **Привязка к окну Roblox:** отслеживает позицию, размер, сворачивание, фокус и DPI окна `Roblox` через события WinAPI (`SetWinEventHook`) без нагружающих циклов опроса.
-- **Плавные анимации:** автоматическое затухание поля ввода и списка сообщений при отсутствии фокуса и наведения курсора.
-- **Горячая клавиша `/`:** быстрое открытие и фокус в чат прямо из игры (через глобальный хук `WH_KEYBOARD_LL`), а также кнопка чата поверх окна.
-- **Слэш-команды с автодополнением:**
-  - `/clear` — очистить окно чата
-  - `/help` — показать список доступных команд
-- **Сокращение и кликабельность ссылок:** URL в сообщениях отображаются компактно по домену и открываются в браузере по клику.
-- **Несколько профилей подключения:** сохранение, переключение и удаление разных URL/KEY в `Settings.json`. При сбое подключения предлагается переключиться на другой профиль.
-- **Настройка внешнего вида:** выбор ника, цвета из палитры Roblox (или собственного цвета) и позиции кнопки чата (`Левее` / `Правее`) через меню в системном трее.
-- **Шифрование сообщений:** ключ шифрования вычисляется на основе URL и KEY (SHA-256), используется потоковое шифрование + проверка целостности HMAC-SHA256.
-- **Встроенная инструкция:** пошаговое руководство по получению бесплатных URL и KEY на сайте Supabase прямо в окне настроек.
-
----
-
-## Установка и запуск (готовый `.exe`)
-
-Установка Python и библиотек **не требуется**:
-
-1. Перейдите в раздел **[Releases](https://github.com/serezanet2/OverlayChat/releases)** и скачайте последнюю версию `OverlayChat.exe`.
-2. Поместите `.exe` в отдельную папку и запустите его.
-3. При первом запуске откроется окно настроек: укажите **Ник**, выберите **Цвет**, а также вставьте **URL** и **KEY** от вашего проекта Supabase (подробная инструкция доступна по ссылке *«Как сделать свой URL и KEY»* прямо в окне).
-4. После сохранения рядом с `.exe` автоматически создастся файл `Settings.json` — все настройки и подключения хранятся портативно в нём.
-
-> **Совет:** Запускайте чат до или во время игры — оверлей автоматически привяжется к окну `Roblox`. Управление и настройки доступны через иконку в системном трее (возле часов).
+- **Roblox Window Tracking:** Follows the `Roblox` window position, size, minimize state, focus, and DPI using WinAPI hooks (`SetWinEventHook`) with no polling loops.
+- **Smooth Animations:** Input box and message history automatically fade out when unfocused and not hovered.
+- **`/` Hotkey:** Quickly open and focus the chat right from the game (via a global `WH_KEYBOARD_LL` hook), or toggle it with the floating chat button.
+- **Slash Commands with Autocomplete:**
+  - `/clear` — clear the chat window
+  - `/help` — show available commands
+- **Shortened Clickable Links:** URLs in chat messages are shortened to their domain and open in your browser on click.
+- **Multiple Connection Profiles:** Save, switch, and delete multiple URL/KEY profiles in `Settings.json`. Automatically prompts to switch profiles if a connection fails.
+- **Customization:** Choose your nickname, color (Roblox presets or custom color picker), and chat button position (`Left` / `Right`) from the system tray menu.
+- **Message Encryption:** Encryption key is derived from your URL and KEY (SHA-256), using stream encryption + HMAC-SHA256 integrity verification.
+- **Built-in Setup Guide:** Step-by-step instructions on how to get free Supabase URL and KEY credentials right inside the Settings window.
 
 ---
 
-## Как подключить друзей
+## Installation & Running
 
-Просто передайте друзьям ваши **URL** и **KEY** (или используйте общие данные от друга). Создание таблиц или SQL-запросов в базе данных не требуется — чат работает через каналы **Supabase Realtime Broadcast**.
+### Option 1: Precompiled `.exe` (No Python required)
 
----
+1. Download the latest `OverlayChat.exe` from **[Releases](https://github.com/serezanet2/OverlayChat/releases)**.
+2. Put it into a separate folder and run it.
+3. On first launch, enter your **Nickname**, **Color**, **URL**, and **KEY** from your Supabase project (a step-by-step guide is available inside the Settings window).
+4. `Settings.json` will be created automatically next to the `.exe`.
 
-## Для разработчиков: запуск из исходников и сборка
-
-### Структура проекта
-
-```text
-OverlayChat/
-├── main.py       # Константы по умолчанию, работа с Settings.json и точка входа
-├── overlay.py    # WinAPI-хуки, трекинг окна Roblox, системный трей и класс Overlay
-├── ui.py         # Диалоги настроек/справки и кастомные виджеты чата
-└── network.py    # Криптография, форматирование ссылок и WebSocket-клиент Supabase
-```
-
-### Запуск через Python (Windows, Python 3.8+)
+### Option 2: Run from Source (Windows, Python 3.8+)
 
 ```bash
-pip install PyQt6 pywin32 websockets
+pip install -r requirements.txt
 python main.py
 ```
 
-### Сборка `.exe` (PyInstaller)
+### Build `.exe` (PyInstaller)
 
 ```bash
 pip install pyinstaller
 pyinstaller --noconsole --onefile --icon=icon.ico --name=OverlayChat main.py
 ```
 
-*(Если файл `icon.ico` зашит в `.exe` или лежит рядом, программа автоматически подхватит его для иконки в трее.)*
+---
+
+## Project Structure
+
+```text
+OverlayChat/
+├── main.py           # Default settings, Settings.json handling, and entry point
+├── overlay.py        # WinAPI hooks, Roblox window tracking, tray icon, and Overlay class
+├── ui.py             # Settings/Help dialogs and custom chat widgets
+├── network.py        # Encryption, URL formatting, and Supabase WebSocket client
+├── requirements.txt  # Python dependencies
+└── LICENSE           # GNU GPLv3 license
+```
 
 ---
 
-## Лицензия
+## Connecting Friends
 
-Этот проект распространяется под лицензией **GNU General Public License v3.0 (GPLv3)** — подробности смотрите в файле [LICENSE](LICENSE).
+Simply share your **URL** and **KEY** with your friends (or use theirs). No database tables or SQL queries are required — messages are transmitted over **Supabase Realtime Broadcast** channels.
+
+---
+
+## License
+
+This project is licensed under the **GNU General Public License v3.0 (GPLv3)** — see the [LICENSE](LICENSE) file for details.
