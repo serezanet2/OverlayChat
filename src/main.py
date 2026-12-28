@@ -27,6 +27,8 @@ from network import normalize_url
 from ui import SettingsDialog, center_dialog_on_screen, _next_connection_name
 from overlay import Overlay, build_app_icon
 
+APP_VERSION = "1.0.0"
+
 DEFAULT_BOX_GEOM = {"x": 8, "y": 62, "w": 475, "h": 228}
 DEFAULT_INP_GEOM = {"x": 8, "y": 280, "w": 475, "h": 38}
 DEFAULT_BTN_Y = 13
